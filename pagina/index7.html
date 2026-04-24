@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMarket</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilo7.css">
+</head>
+
+<body>
+
+    <nav class="nav-app">
+        <div class="logo">EcoMarket 🌱</div>
+
+        <!-- BOTON HAMBURGUESA -->
+        <div class="hamburguesa" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- MENU -->
+        <div class="menu" id="menu">
+            <a onclick="mostrar('inicio'); cerrarMenu()">Inicio</a>
+            <a onclick="mostrar('productos'); cerrarMenu()">Productos</a>
+            <a onclick="mostrar('contacto'); cerrarMenu()">Contacto</a>
+        </div>
+    </nav>
+
+    <header id="inicio" class="seccion hero text-center">
+        <div>
+            <h1>EcoMarket 🌱</h1>
+            <p>Compra productos orgánicos fácil</p>
+            <button class="btn btn-success" onclick="mostrar('productos')">Ver productos</button>
+        </div>
+    </header>
+
+    <section id="productos" class="seccion d-none container my-5">
+
+        <h2 class="titulo">Cultivos y plantas agrícolas</h2>
+
+        <div class="row mb-4">
+            <div class="col-md-5">
+                <input type="text" id="buscador" class="form-control" placeholder="Buscar...">
+            </div>
+
+            <div class="col-md-4">
+                <select id="categoria" class="form-select">
+                    <option value="todas">Todas</option>
+                    <option value="frutas">Frutas</option>
+                    <option value="verduras">Verduras</option>
+                    <option value="granos">Granos</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn-success w-100" onclick="limpiar()">Limpiar</button>
+            </div>
+        </div>
+
+        <div class="productos-grid">
+
+            <div class="producto" data-categoria="verduras">
+                <div class="card producto-card">
+                    <img src="lechuga.jpg" class="img-fluid">
+                    <div class="card-body text-center">
+                        <p class="nombre">Lechuga</p>
+                        <p class="precio">S/ 3.90</p>
+                        <button class="btn btn-info"
+                            onclick="verProducto('Lechuga','lechuga.jpg','Fresca y orgánica',3.9)">Ver más</button>
+                        <button class="btn-agregar agregar">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="producto" data-categoria="frutas">
+                <div class="card producto-card">
+                    <img src="banana.jpg" class="img-fluid">
+                    <div class="card-body text-center">
+                        <p class="nombre">Plátano</p>
+                        <p class="precio">S/ 2.00</p>
+                        <button class="btn btn-info"
+                            onclick="verProducto('Plátano','banana.jpg','Dulce y natural',2)">Ver más</button>
+                        <button class="btn-agregar agregar">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="producto" data-categoria="granos">
+                <div class="card producto-card">
+                    <img src="frejol.webp" class="img-fluid">
+                    <div class="card-body text-center">
+                        <p class="nombre">Frejol</p>
+                        <p class="precio">S/ 3.90</p>
+                        <button class="btn btn-info"
+                            onclick="verProducto('Frejol','frejol.webp','Alto en proteína',3.9)">Ver más</button>
+                        <button class="btn-agregar agregar">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="producto" data-categoria="verduras">
+                <div class="card producto-card">
+                    <img src="pepi.jpg" class="img-fluid">
+                    <div class="card-body text-center">
+                        <p class="nombre">Pepino</p>
+                        <p class="precio">S/ 1.00</p>
+                        <button class="btn btn-info"
+                            onclick="verProducto('Frejol','pepi.jpg','Nutricion y natural',1.00)">Ver más</button>
+                        <button class="btn-agregar agregar">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="producto" data-categoria="frutas">
+                <div class="card producto-card">
+                    <img src="manzana.webp" class="img-fluid">
+                    <div class="card-body text-center">
+                        <p class="nombre">Manzana</p>
+                        <p class="precio">S/ 1.50</p>
+                        <button class="btn btn-info"
+                            onclick="verProducto('Manzana','manzana.webp','Fresca y natural',1.5)">Ver más</button>
+                        <button class="btn-agregar agregar">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="producto" data-categoria="frutas">
+                <div class="card producto-card">
+                    <img src="pera.jpg" class="img-fluid">
+                    <div class="card-body text-center">
+                        <p class="nombre">Pera</p>
+                        <p class="precio">S/ 3.50</p>
+                        <button class="btn btn-info" onclick="verProducto('Pera','pera.jpg','Dulce y fresca',1.5)">Ver
+                            más</button>
+                        <button class="btn-agregar agregar">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="producto" data-categoria="verduras">
+                <div class="card producto-card">
+                    <img src="pimi.webp" class="img-fluid">
+                    <div class="card-body text-center">
+                        <p class="nombre">Pimiento</p>
+                        <p class="precio">S/ 0.50</p>
+                        <button class="btn btn-info"
+                            onclick="verProducto('Pimiento','pimi.webp','rojo y de granja',0.50)">Ver más</button>
+                        <button class="btn-agregar agregar">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="producto" data-categoria="verduras">
+                <div class="card producto-card">
+                    <img src="zana.webp" class="img-fluid">
+                    <div class="card-body text-center">
+                        <p class="nombre">Zanahoria</p>
+                        <p class="precio">S/ 1.50</p>
+                        <button class="btn btn-info"
+                            onclick="verProducto('Zanahoria','zana.webp','Natural de 1 kg',1.50)">Ver más</button>
+                        <button class="btn-agregar agregar">Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTON CARRITO FLOTANTE -->
+        <div class="carrito-float" onclick="toggleCarrito()">
+            🛒 <span id="contador">0</span>
+        </div>
+
+        <!-- PANEL CARRITO -->
+        <div id="panelCarrito" class="panel-carrito">
+            <h5>🛒 Carrito</h5>
+            <ul id="listaCarrito"></ul>
+            <p>Total: S/ <span id="total">0</span></p>
+            <button class="btn btn-success w-100" onclick="pagar()">Comprar</button>
+        </div>
+
+        <div id="checkout" class="checkout">
+
+            <div class="checkout-header">
+                <h5>Finalizar compra</h5>
+                <span class="cerrar" onclick="cerrarCheckout()">✕</span>
+            </div>
+
+            <input id="nombreCompra" class="form-control mb-2" placeholder="Nombre">
+            <input id="direccionCompra" class="form-control mb-2" placeholder="Dirección">
+            <input id="tarjeta" class="form-control mb-2" placeholder="Tarjeta">
+
+            <p>Total: S/ <span id="totalCheckout">0</span></p>
+
+            <button class="btn btn-success w-100" onclick="finalizarCompra()">Pagar</button>
+
+        </div>
+
+    </section>
+
+    <section id="contacto" class="seccion d-none container my-5">
+        <h2>Contacto</h2>
+
+        <form onsubmit="return validarForm()">
+            <input id="nombre" class="form-control mb-2" placeholder="Nombre">
+            <input id="correo" class="form-control mb-2" placeholder="Correo">
+            <textarea id="mensaje" class="form-control mb-2" placeholder="Mensaje"></textarea>
+            <button class="btn btn-success">Enviar</button>
+        </form>
+
+        <p id="msg" class="text-success mt-2"></p>
+    </section>
+
+    <div class="modal fade" id="modalProducto">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="tituloModal"></h5>
+                </div>
+
+                <div class="modal-body text-center">
+                    <img id="imgModal" class="img-fluid">
+                    <p id="descModal"></p>
+                    <p id="precioModal"></p>
+                    <button class="btn btn-success" onclick="agregarDesdeModal()">Agregar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="footer text-center p-3">
+        © 2026 EcoMarket
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script7.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,209 @@
+body {
+    margin: 0;
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #fdfdfd;
+    color: black;
+}
+
+.nav-app {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 30;
+    background: black;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+}
+
+.nav-app,
+.nav-app a,
+.logo {
+    color: white;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+}
+
+.hero {
+    height: 100vh;
+    background: url("https://images.unsplash.com/photo-1542838132-92c53300491e");
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.producto-card {
+    max-width: 160px;
+    margin: auto;
+    padding: 5px;
+}
+
+.producto-card img {
+    height: 90px;
+    object-fit: contain;
+}
+
+.producto-card p {
+    font-size: 12px;
+}
+
+.btn-agregar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: lightgreen;
+    border: none;
+    border-radius: 10px;
+}
+
+/*nuevo*/
+/* BOTON FLOTANTE */
+.carrito-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: black;
+  color: white;
+  padding: 12px 15px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 18px;
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+.carrito-float:hover {
+  transform: scale(1.1);
+}
+
+/* CONTADOR */
+#contador {
+  background: red;
+  border-radius: 50%;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+/* PANEL */
+.panel-carrito {
+  position: fixed;
+  right: -300px;
+  top: 0;
+  width: 300px;
+  height: 100%;
+  background: white;
+  padding: 20px;
+  box-shadow: -5px 0 10px rgba(0,0,0,0.2);
+  transition: 0.4s;
+  z-index: 999;
+}
+
+.panel-carrito.active {
+  right: 0;
+}
+
+/* ANIMACION PRODUCTOS */
+.producto-card {
+  transition: 0.3s;
+}
+
+.producto-card:hover {
+  transform: translateY(-5px) scale(1.03);
+}
+
+.checkout {
+  position: fixed;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  background: white;
+  padding: 20px;
+  box-shadow: 0 -5px 10px rgba(0,0,0,0.2);
+  transition: 0.4s;
+  z-index: 1000;
+}
+
+.checkout.active {
+  bottom: 0;
+}
+
+.checkout-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cerrar {
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.cerrar:hover {
+  color: red;
+}
+
+
+
+.modal-content {
+    color: black;
+}
+
+footer {
+    margin-top: auto;
+    background: black;
+    color: white;
+}
+
+/* HAMBURGUESA */
+.hamburguesa {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburguesa span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  margin: 4px;
+  transition: 0.3s;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  .hamburguesa {
+    display: flex;
+  }
+
+  .menu {
+    position: absolute;
+    top: 60px;
+    right: -200px;
+    background: black;
+    flex-direction: column;
+    width: 200px;
+    padding: 15px;
+    transition: 0.3s;
+  }
+
+  .menu.active {
+    right: 0;
+  }
+
+}
